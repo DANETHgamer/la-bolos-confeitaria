@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="La Bolos Confeitaria em Aurelino Leal, BA. Bolos decorados com morangos e chocolate, bolos no potinho e encomendas pelo WhatsApp.">
+<title>La Bolos Confeitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho fixo, hero com logo em disco, vídeo vertical, vitrine de bolos em grade, faixa caramelo, contato. Visual claro: bege e caramelo. */
+:root{
+  --bg:#f6ecdd; --surface:#fffaf2; --ink:#3b2414; --muted:#7a5c45;
+  --caramel:#b8742f; --caramel-dark:#8a5220; --line:#e4d3bb; --band:#6b3f1d; --band-ink:#fbeedb;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,2.9rem)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel-dark);font-weight:500;margin:0 0 .6rem}
+.btn{display:inline-block;background:var(--caramel);color:#fff;text-decoration:none;font-weight:500;padding:.8rem 1.4rem;border-radius:999px;border:0;font-size:1rem;transition:background .2s}
+.btn:hover{background:var(--caramel-dark)}
+.btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--caramel-dark);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--caramel-dark);box-shadow:inset 0 0 0 1.5px var(--caramel)}
+.btn.ghost:hover{background:var(--caramel);color:#fff}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.bar{display:flex;align-items:center;gap:1rem;padding-block:.6rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.3rem;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+nav{display:flex;gap:1.4rem}
+nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--caramel-dark)}
+.bar .btn{padding:.55rem 1.1rem;font-size:.92rem}
+@media (max-width:720px){nav{display:none}.brand span{display:none}.bar .btn{margin-left:auto}}
+
+.hero{padding-block:clamp(2.5rem,7vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:600}
+.hero h1 em{color:var(--caramel-dark);font-style:italic}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:30em;margin:1.2rem 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.badge{width:min(100%,380px);justify-self:center;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 22px 50px -18px rgba(59,36,20,.55)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:2rem}.badge{order:-1;width:min(70%,260px)}}
+
+section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.sec-head{max-width:36em;margin-bottom:2rem}
+.sec-head p{color:var(--muted);margin:.8rem 0 0}
+
+.video{background:var(--surface);border-block:1px solid var(--line)}
+.video .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.phone{width:min(100%,300px);justify-self:center;border-radius:26px;overflow:hidden;background:#2a160a;box-shadow:0 22px 50px -20px rgba(59,36,20,.6)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+@media (max-width:760px){.video .wrap{grid-template-columns:1fr}.phone{order:2}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{font-size:1.45rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem;flex:1}
+.card a.more{color:var(--caramel-dark);font-weight:500;text-decoration:none;font-size:.95rem;margin-top:.4rem}
+.card a.more:hover{text-decoration:underline}
+
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.band h2{color:#fff}
+.band p{color:#ecd7bb;margin:.9rem 0 0}
+.band .btn{background:#e6a95a;color:#3b2414;margin-top:1.4rem}
+.band .btn:hover{background:#f0b96d}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;align-content:start}
+.steps li{border-left:2px solid #c08a4c;padding-left:1rem}
+.steps strong{display:block;font-family:var(--display);font-size:1.35rem;color:#fff;font-weight:600}
+@media (max-width:760px){.band .wrap{grid-template-columns:1fr;gap:2rem}}
+
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+dl{margin:0;display:grid;gap:1.1rem}
+dt{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel-dark);font-weight:500}
+dd{margin:.15rem 0 0;font-size:1.1rem}
+dd a{color:var(--ink)}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr;gap:1.6rem}}
+
+footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo La Bolos Confeitaria"><span>La Bolos</span></a>
+    <nav aria-label="Principal">
+      <a href="#bolos">Bolos</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn wa" href="https://wa.me/5573998239367">Encomendar pelo WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Confeitaria em Aurelino Leal, BA</p>
+        <h1>O sabor que transforma momentos em <em>memórias</em>.</h1>
+        <p class="lead">Bolos feitos com carinho para aniversários, Natal, Ano Novo e todas as comemorações. Escolha o seu e a gente decora do seu jeito.</p>
+        <div class="cta">
+          <a class="btn" href="#bolos">Ver os bolos</a>
+          <a class="btn ghost wa" href="https://wa.me/5573998239367">Falar no WhatsApp</a>
+        </div>
+      </div>
+      <img class="badge" src="img/logo.jpg" alt="La Bolos Confeitaria, logo com bolo e morango">
+    </div>
+  </section>
+
+  <section class="video" aria-labelledby="t-video">
+    <div class="wrap">
+      <div class="sec-head" style="margin:0">
+        <p class="eyebrow">Veja de perto</p>
+        <h2 id="t-video">Um pouco do nosso trabalho</h2>
+        <p>Alguns dos bolos que saem da nossa cozinha, com morangos, chocolate e muito capricho.</p>
+      </div>
+      <div class="phone">
+        <video controls playsinline preload="metadata" poster="img/poster.jpg" aria-label="Vídeo com os bolos da La Bolos Confeitaria">
+          <source src="img/video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="bolos" aria-labelledby="t-bolos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Nossas delícias</p>
+        <h2 id="t-bolos">Escolha o seu bolo</h2>
+        <p>Valores e disponibilidade sob consulta. Toque em “Consultar” para falar direto no WhatsApp.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="img/bolo1.jpg" alt="Bolo Decorado com Morangos" loading="lazy"><div class="body"><h3>Bolo Decorado com Morangos</h3><p>Cobertura branca com fios de chocolate, raspas de limão e morangos frescos.</p><a class="more" data-bolo="Bolo Decorado com Morangos" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo3.jpg" alt="Brigadeiro Branco &amp; Chocolate" loading="lazy"><div class="body"><h3>Brigadeiro Branco &amp; Chocolate</h3><p>Massa de chocolate com brigadeiro branco desenhado em teia e morangos no centro.</p><a class="more" data-bolo="Brigadeiro Branco & Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo4.jpg" alt="Bolo de Chocolate com Coco" loading="lazy"><div class="body"><h3>Bolo de Chocolate com Coco</h3><p>Cobertura de chocolate com coco ralado por toda a volta e morangos por cima.</p><a class="more" data-bolo="Bolo de Chocolate com Coco" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo5.jpg" alt="Ninho com Chocolate" loading="lazy"><div class="body"><h3>Ninho com Chocolate</h3><p>Cobertura cremosa de leite ninho com fios de chocolate e morangos frescos.</p><a class="more" data-bolo="Ninho com Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo8.jpg" alt="Delícia de Chocolate" loading="lazy"><div class="body"><h3>Delícia de Chocolate</h3><p>Massa de chocolate, cobertura cremosa, fios de caramelo e morangos.</p><a class="more" data-bolo="Delícia de Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n13.jpg" alt="Bolo de Chocolate com Morangos" loading="lazy"><div class="body"><h3>Bolo de Chocolate com Morangos</h3><p>Cobertura de chocolate com fios de chocolate e morangos frescos cortados ao meio.</p><a class="more" data-bolo="Bolo de Chocolate com Morangos" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n11.jpg" alt="Bolo de Chocolate Crocante" loading="lazy"><div class="body"><h3>Bolo de Chocolate Crocante</h3><p>Cobertura de chocolate com fios de chocolate, pedacinhos crocantes e morangos.</p><a class="more" data-bolo="Bolo de Chocolate Crocante" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n02.jpg" alt="Bolo Cremoso com Chocolate" loading="lazy"><div class="body"><h3>Bolo Cremoso com Chocolate</h3><p>Cobertura cremosa clara com fios de chocolate em desenho de teia e morangos.</p><a class="more" data-bolo="Bolo Cremoso com Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n04.jpg" alt="Bolo de Camadas com Morangos" loading="lazy"><div class="body"><h3>Bolo de Camadas com Morangos</h3><p>Bolo de camadas com creme caramelo, teia de chocolate e morangos fatiados.</p><a class="more" data-bolo="Bolo de Camadas com Morangos" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n01.jpg" alt="Bolo Verde com Morangos" loading="lazy"><div class="body"><h3>Bolo Verde com Morangos</h3><p>Cobertura verde-clara com confeitos verdes, farelo de bolo e morangos frescos.</p><a class="more" data-bolo="Bolo Verde com Morangos" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n10.jpg" alt="Bolo Verde com Limão" loading="lazy"><div class="body"><h3>Bolo Verde com Limão</h3><p>Cobertura verde-clara com confeitos verdes, fatia de limão e morangos.</p><a class="more" data-bolo="Bolo Verde com Limão" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n12.jpg" alt="Bolo Caseiro com Chocolate" loading="lazy"><div class="body"><h3>Bolo Caseiro com Chocolate</h3><p>Bolo caseiro dourado e macio, com veio de chocolate por cima.</p><a class="more" data-bolo="Bolo Caseiro com Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo6.jpg" alt="Bolo Festivo de Morango" loading="lazy"><div class="body"><h3>Bolo Festivo de Morango</h3><p>Decorado para o Natal, com laço verde, bombons dourados e morangos.</p><a class="more" data-bolo="Bolo Festivo de Morango" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/bolo7.jpg" alt="Bolo para Celebrar" loading="lazy"><div class="body"><h3>Bolo para Celebrar</h3><p>Bolo de chocolate com cobertura vermelha e verde e detalhes dourados para as festas de fim de ano.</p><a class="more" data-bolo="Bolo para Celebrar" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="potinhos" aria-labelledby="t-pot" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Individuais</p>
+        <h2 id="t-pot">Bolos no potinho</h2>
+        <p>Porções individuais, boas para lembrancinha, presente ou para matar a vontade.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="img/bolo2.jpg" alt="Bolo Trufado no Potinho" loading="lazy"><div class="body"><h3>Bolo Trufado no Potinho</h3><p>A versão individual, com trufa de chocolate, creme e morango. Ótimo para presentear.</p><a class="more" data-bolo="Bolo Trufado no Potinho" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n07.jpg" alt="Potinho de Creme com Chocolate" loading="lazy"><div class="body"><h3>Potinho de Creme com Chocolate</h3><p>Creme branco cobrindo o bolo, com grade de chocolate e morango no topo.</p><a class="more" data-bolo="Potinho de Creme com Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n09.jpg" alt="Potinho de Chocolate com Morangos" loading="lazy"><div class="body"><h3>Potinho de Chocolate com Morangos</h3><p>Cobertura de chocolate brilhante com morangos em pedaços.</p><a class="more" data-bolo="Potinho de Chocolate com Morangos" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n14.jpg" alt="Potinho de Biscoito" loading="lazy"><div class="body"><h3>Potinho de Biscoito</h3><p>Creme cremoso com pedaços de biscoito de chocolate.</p><a class="more" data-bolo="Potinho de Biscoito" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+        <article class="card"><img src="img/n15.jpg" alt="Potinho Cremoso com Chocolate" loading="lazy"><div class="body"><h3>Potinho Cremoso com Chocolate</h3><p>Creme e cobertura de chocolate, com granulado, chocolate branco e morango.</p><a class="more" data-bolo="Potinho Cremoso com Chocolate" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="catalogo" aria-labelledby="t-cat">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:#e6a95a">Catálogo especial</p>
+        <h2 id="t-cat">Sua comemoração merece um bolo à altura</h2>
+        <p>Encomende com antecedência e escolha a decoração. Se for para um evento, compartilhe o catálogo com quem está organizando.</p>
+        <a class="btn wa" href="https://wa.me/5573998239367">Pedir meu bolo</a>
+      </div>
+      <ol class="steps">
+        <li><strong>Escolha o bolo</strong>Veja as opções acima e anote a que mais combina com a ocasião.</li>
+        <li><strong>Fale com a gente</strong>Mande a mensagem no WhatsApp com a data e o tamanho que você precisa.</li>
+        <li><strong>Combine a decoração</strong>Confirmamos valor e disponibilidade e deixamos tudo do seu jeito.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contato" aria-labelledby="t-contato">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2 id="t-contato">Vamos conversar</h2>
+        <p style="color:var(--muted);margin:.8rem 0 1.6rem">Mande uma mensagem e a gente responde com valores e prazos.</p>
+        <a class="btn wa" href="https://wa.me/5573998239367">Encomendar pelo WhatsApp</a>
+      </div>
+      <dl>
+        <div><dt>WhatsApp</dt><dd>(73) 99823-9367</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/la_bolosconfeitaria/">@la_bolosconfeitaria</a></dd></div>
+        <div><dt>Endereço</dt><dd>Praça Ramiro Teixeira, Aurelino Leal – BA<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+Ramiro+Teixeira+Aurelino+Leal+BA">Ver rota no Google Maps</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">© La Bolos Confeitaria. Valores e disponibilidade sob consulta. As fotos são modelos de inspiração, confirme os detalhes antes de encomendar.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var n="5573998239367";
+  function url(t){return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
+  document.querySelectorAll("a.wa").forEach(function(a){a.href=url("Olá! Vim pelo site e quero fazer uma encomenda.")});
+  document.querySelectorAll("a[data-bolo]").forEach(function(a){a.href=url("Olá! Vim pelo site e quero consultar o bolo: "+a.getAttribute("data-bolo")+".")});
+})();
+</script>
+
+</body>
+</html>
