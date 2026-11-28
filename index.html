@@ -57,9 +57,8 @@ section{padding-block:clamp(2.5rem,6vw,4.5rem)}
 .sec-head{max-width:36em;margin-bottom:2rem}
 .sec-head p{color:var(--muted);margin:.8rem 0 0}
 
-}
-
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:1rem;width:100%}
+.grid > .card{min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:1/1;width:100%;object-fit:cover}
 @media (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
