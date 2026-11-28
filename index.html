@@ -64,6 +64,7 @@ section{padding-block:clamp(2.5rem,6vw,4.5rem)}
 @media(max-width:600px){.cake-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:0 0 .35rem;scrollbar-width:thin}.cake-filter{white-space:nowrap;flex:0 0 auto;padding:.55rem .85rem;font-size:.88rem}}
 .grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:1rem;width:100%}
 .grid > .card{min-width:0}
+.card[hidden]{display:none !important}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:1/1;width:100%;object-fit:cover}
 .card img{cursor:zoom-in}
@@ -275,7 +276,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
   var filterButtons=document.querySelectorAll(".cake-filter");
   cakeCards.forEach(function(card){
     var title=(card.querySelector("h3")||{}).textContent||"";
-    var name=title.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+    var name=title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     var category="simples";
     if(/vulcao/.test(name)){category="vulcao";}
     else if(/pao recheado|paes/.test(name)){category="paes";}
