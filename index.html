@@ -274,13 +274,14 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
   var cakeGrid=document.querySelector("#bolos .grid");
   var cakeCards=cakeGrid?Array.from(cakeGrid.querySelectorAll(".card")):[];
   var filterButtons=document.querySelectorAll(".cake-filter");
+  var nomesSimples=["milho com goiabada","coco com goiabada","tartalete","cenoura com nutella","mini bolo queijo","mini bolo formigueiro","milho","aipim","abacaxi"];
   cakeCards.forEach(function(card){
     var title=(card.querySelector("h3")||{}).textContent||"";
-    var name=title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-    var category="simples";
+    var name=title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+    var category="cobertura";
     if(/vulcao/.test(name)){category="vulcao";}
     else if(/pao recheado|paes/.test(name)){category="paes";}
-    else if(/nutella|ninho|chocolate|brigadeiro|doce de leite|rocher|beijinho|prestigio|cocada|churros|romeu e julieta|pacoca|goiabada|tartalete|morango/.test(name)){category="cobertura";}
+    else if(nomesSimples.indexOf(name)!==-1){category="simples";}
     card.setAttribute("data-category",category);
   });
   filterButtons.forEach(function(button){button.addEventListener("click",function(){
