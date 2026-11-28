@@ -280,7 +280,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
     var name=title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
     var category="cobertura";
     if(/vulcao/.test(name)){category="vulcao";}
-    else if(/pao recheado|paes/.test(name)){category="paes";}
+    else if(/pao recheado|paes|bolo fit/.test(name)){category="paes";}
     else if(nomesSimples.indexOf(name)!==-1){category="simples";}
     card.setAttribute("data-category",category);
   });
