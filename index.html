@@ -61,6 +61,13 @@ section{padding-block:clamp(2.5rem,6vw,4.5rem)}
 .grid > .card{min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:1/1;width:100%;object-fit:cover}
+.card img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(20,11,7,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(92vw,1000px);max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.lightbox-close{position:absolute;top:14px;right:18px;border:0;border-radius:50%;width:44px;height:44px;background:#fffaf2;color:#3b2414;font-size:30px;line-height:1;cursor:pointer}
+.lightbox-caption{position:absolute;bottom:12px;left:20px;right:20px;text-align:center;color:#fffaf2;font-size:1rem}
+@media (max-width:600px){.lightbox{padding:14px}.lightbox img{max-width:96vw;max-height:82vh}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.card .body{padding:.8rem}.card h3{font-size:1.2rem}.card p{font-size:.88rem}.card a.more{font-size:.86rem}}
 .card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
@@ -239,12 +246,36 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
   </div>
 </footer>
 
+<div class="lightbox" id="photoLightbox" aria-label="Foto ampliada do bolo" aria-modal="true" role="dialog">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar foto ampliada">×</button>
+  <img id="lightboxImage" src="" alt="Foto ampliada do bolo">
+  <p class="lightbox-caption" id="lightboxCaption">Clique fora da foto ou no × para fechar</p>
+</div>
+
 <script>
 (function(){
   var n="5573998239367";
   function url(t){return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
   document.querySelectorAll("a.wa").forEach(function(a){a.href=url("Olá! Vim pelo site e quero fazer uma encomenda.")});
   document.querySelectorAll("a[data-bolo]").forEach(function(a){a.href=url("Olá! Vim pelo site e quero consultar o bolo: "+a.getAttribute("data-bolo")+".")});
+  var box=document.getElementById("photoLightbox");
+  var big=document.getElementById("lightboxImage");
+  var caption=document.getElementById("lightboxCaption");
+  var close=document.getElementById("lightboxClose");
+  document.querySelectorAll(".card img").forEach(function(img){
+    img.setAttribute("tabindex","0");
+    img.setAttribute("role","button");
+    img.setAttribute("aria-label","Ampliar foto: "+(img.alt||"bolo"));
+    img.addEventListener("click",function(){
+      big.src=img.src; big.alt=img.alt; caption.textContent=img.alt||"Foto do bolo";
+      box.classList.add("open"); document.body.style.overflow="hidden"; close.focus();
+    });
+    img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();img.click();}});
+  });
+  function closeBox(){box.classList.remove("open");big.src="";document.body.style.overflow="";}
+  close.addEventListener("click",closeBox);
+  box.addEventListener("click",function(e){if(e.target===box)closeBox();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))closeBox();});
 })();
 </script>
 
