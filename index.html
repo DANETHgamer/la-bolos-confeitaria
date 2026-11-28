@@ -255,7 +255,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
 
 <footer>
   <div class="wrap">
-    <p style="margin:0">© La Bolos Confeitaria. Valores e disponibilidade sob consulta. Confira os bolos disponíveis diretamente com a confeitaria.</p>
+    <p style="margin:0">© La Bolos Confeitaria. Valores e disponibilidade sob consulta. Confira os bolos disponíveis diretamente com a confeitaria. <a href="admin.html" style="color:inherit;margin-left:.5rem">Área administrativa</a></p>
   </div>
 </footer>
 
@@ -322,6 +322,31 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
   box.addEventListener("click",function(e){if(e.target===box)closeBox();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&box.classList.contains("open"))closeBox();});
 })();
+</script>
+
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://hkxpansukqmjnovhiuyn.supabase.co','sb_publishable_gPqLUwRANRl-z4RI8t-EzQ_nU827h2L');
+const grid=document.querySelector('#bolos .grid');
+const categoryMap={'Bolos simples':'simples','Com cobertura':'cobertura','Vulcão':'vulcao','Pães':'paes'};
+function makeCard(p){
+ const card=document.createElement('article');card.className='card';card.dataset.category=categoryMap[p.categoria]||'cobertura';
+ const img=document.createElement('img');img.src=p.imagem_url||'';img.alt='Foto de '+p.nome+' da LA Bolos Confeitaria';img.loading='lazy';
+ const body=document.createElement('div');body.className='body';const title=document.createElement('h3');title.textContent=p.nome;body.append(title);
+ if(p.descricao){const desc=document.createElement('p');desc.textContent=p.descricao;body.append(desc);}
+ if(p.preco!==null&&p.preco!==undefined){const price=document.createElement('p');price.textContent='R$ '+Number(p.preco).toFixed(2).replace('.',',');body.append(price);}
+ card.append(img,body);return card;
+}
+try{
+ const {data,error}=await supabase.from('produtos').select('id,nome,descricao,categoria,preco,imagem_url,ordem').eq('ativo',true).order('ordem').order('created_at');
+ if(error)throw error;
+ if(data&&data.length){grid.replaceChildren(...data.map(makeCard));}
+}catch(error){console.warn('Não foi possível atualizar o catálogo online; mantendo as fotos já publicadas.',error);}
+document.querySelectorAll('.cake-filter').forEach(button=>button.addEventListener('click',()=>{
+ const selected=button.dataset.filter;
+ document.querySelectorAll('#bolos .grid .card').forEach(card=>{card.hidden=selected!=='todos'&&card.dataset.category!==selected;});
+}));
 </script>
 
 </body>
