@@ -57,6 +57,11 @@ section{padding-block:clamp(2.5rem,6vw,4.5rem)}
 .sec-head{max-width:36em;margin-bottom:2rem}
 .sec-head p{color:var(--muted);margin:.8rem 0 0}
 
+.cake-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.4rem;}
+.cake-filter{border:1px solid var(--caramel);background:var(--surface);color:var(--caramel-dark);border-radius:999px;padding:.65rem 1rem;font:500 .95rem var(--body);cursor:pointer;}
+.cake-filter.active,.cake-filter:hover{background:var(--caramel);color:#fff;}
+.cake-filter:focus-visible{outline:3px solid var(--caramel-dark);outline-offset:3px;}
+@media(max-width:600px){.cake-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:0 0 .35rem;scrollbar-width:thin}.cake-filter{white-space:nowrap;flex:0 0 auto;padding:.55rem .85rem;font-size:.88rem}}
 .grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:1rem;width:100%}
 .grid > .card{min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -140,6 +145,13 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
         <p class="eyebrow">Nossas delícias</p>
         <h2 id="t-bolos">Escolha o seu bolo</h2>
         <p>Confira as fotos dos nossos bolos. Valores e disponibilidade sob consulta pelo WhatsApp.</p>
+      </div>
+      <div class="cake-filters" role="group" aria-label="Filtrar bolos">
+        <button class="cake-filter active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="cake-filter" type="button" data-filter="simples" aria-pressed="false">Bolos simples</button>
+        <button class="cake-filter" type="button" data-filter="cobertura" aria-pressed="false">Com cobertura</button>
+        <button class="cake-filter" type="button" data-filter="vulcao" aria-pressed="false">Vulcão</button>
+        <button class="cake-filter" type="button" data-filter="paes" aria-pressed="false">Pães</button>
       </div>
       <div class="grid">
         <article class="card"><img src="WhatsApp%20Image%202026-11-27%20at%2023.31.34.jpeg" alt="Foto de Guirlanda da LA Bolos Confeitaria" loading="lazy"><div class="body"><h3>Guirlanda</h3><a class="more" data-bolo="Guirlanda" href="https://wa.me/5573998239367">Consultar no WhatsApp</a></div></article>
@@ -258,6 +270,23 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
   function url(t){return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
   document.querySelectorAll("a.wa").forEach(function(a){a.href=url("Olá! Vim pelo site e quero fazer uma encomenda.")});
   document.querySelectorAll("a[data-bolo]").forEach(function(a){a.href=url("Olá! Vim pelo site e quero consultar o bolo: "+a.getAttribute("data-bolo")+".")});
+  var cakeGrid=document.querySelector("#bolos .grid");
+  var cakeCards=cakeGrid?Array.from(cakeGrid.querySelectorAll(".card")):[];
+  var filterButtons=document.querySelectorAll(".cake-filter");
+  cakeCards.forEach(function(card){
+    var title=(card.querySelector("h3")||{}).textContent||"";
+    var name=title.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+    var category="simples";
+    if(/vulcao/.test(name)){category="vulcao";}
+    else if(/pao recheado|paes/.test(name)){category="paes";}
+    else if(/nutella|ninho|chocolate|brigadeiro|doce de leite|rocher|beijinho|prestigio|cocada|churros|romeu e julieta|pacoca|goiabada|tartalete|morango/.test(name)){category="cobertura";}
+    card.setAttribute("data-category",category);
+  });
+  filterButtons.forEach(function(button){button.addEventListener("click",function(){
+    var chosen=button.getAttribute("data-filter");
+    filterButtons.forEach(function(b){var active=b===button;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");});
+    cakeCards.forEach(function(card){card.hidden=chosen!=="todos"&&card.getAttribute("data-category")!==chosen;});
+  });});
   var box=document.getElementById("photoLightbox");
   var big=document.getElementById("lightboxImage");
   var caption=document.getElementById("lightboxCaption");
