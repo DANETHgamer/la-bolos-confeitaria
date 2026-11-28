@@ -18,11 +18,11 @@
 <div id="message" class="msg hidden" role="status"></div>
 <section id="authPanel" class="panel">
 <h2>Acesso administrativo</h2>
-<p class="muted">Use um dos e-mails autorizados. No primeiro acesso, crie sua conta para receber a confirmação por e-mail.</p>
+<p class="muted">Use seu e-mail pessoal autorizado. No primeiro acesso, crie sua conta para receber a confirmação no seu Gmail.</p>
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" value="danethgamer5@gmail.com">
 <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha">
 <button class="btn" id="loginBtn">Entrar</button>
-<button class="btn secondary" id="signupBtn">Criar acesso da loja</button>
+<button class="btn secondary" id="signupBtn">Criar meu acesso</button>
 <button class="btn secondary" id="forgotBtn">Esqueci minha senha</button>
 </section>
 <section id="appPanel" class="hidden">
@@ -53,11 +53,11 @@ const show=(text)=>{$('message').textContent=text;$('message').classList.remove(
 const hideMessage=()=>$('message').classList.add('hidden');
 const email=()=>$('email').value.trim().toLowerCase();
 const redirect=location.origin+location.pathname;
-const ADMIN_EMAILS=['labolosconfeitaria@gmail.com','danethgamer5@gmail.com'];
+const ADMIN_EMAILS=['danethgamer5@gmail.com'];
 function setLoggedIn(user){const allowed=ADMIN_EMAILS.includes(user?.email?.toLowerCase());$('authPanel').classList.toggle('hidden',!!allowed);$('appPanel').classList.toggle('hidden',!allowed);if(user&&!allowed)show('Este e-mail não tem permissão para administrar a loja.');if(allowed)loadProducts();}
 $('loginBtn').onclick=async()=>{hideMessage();const {error}=await sb.auth.signInWithPassword({email:email(),password:$('password').value});if(error)show(error.message);};
-$('signupBtn').onclick=async()=>{hideMessage();if(!ADMIN_EMAILS.includes(email())){show('Este e-mail não está autorizado para administrar a loja.');return;}const {error}=await sb.auth.signUp({email:email(),password:$('password').value,options:{emailRedirectTo:redirect}});if(error)show(error.message);else show('Enviamos uma confirmação para o e-mail da loja. Abra a mensagem para ativar o acesso.');};
-$('forgotBtn').onclick=async()=>{hideMessage();if(!email()){show('Digite o e-mail da loja primeiro.');return;}const {error}=await sb.auth.resetPasswordForEmail(email(),{redirectTo:redirect});if(error)show(error.message);else show('Se o e-mail estiver cadastrado, enviaremos um link para criar uma nova senha.');};
+$('signupBtn').onclick=async()=>{hideMessage();if(!ADMIN_EMAILS.includes(email())){show('Este e-mail não está autorizado para administrar a loja.');return;}const {error}=await sb.auth.signUp({email:email(),password:$('password').value,options:{emailRedirectTo:redirect}});if(error)show(error.message);else show('Enviamos uma confirmação para seu Gmail. Abra a mensagem para ativar o acesso.');};
+$('forgotBtn').onclick=async()=>{hideMessage();if(!email()){show('Digite seu Gmail primeiro.');return;}const {error}=await sb.auth.resetPasswordForEmail(email(),{redirectTo:redirect});if(error)show(error.message);else show('Se o e-mail estiver cadastrado, enviaremos um link para criar uma nova senha.');};
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();$('appPanel').classList.add('hidden');$('authPanel').classList.remove('hidden');};
 $('changePassword').onclick=async()=>{const p=$('newPassword').value;if(p.length<8){show('A senha precisa ter pelo menos 8 caracteres.');return;}const {error}=await sb.auth.updateUser({password:p});if(error)show(error.message);else{$('newPassword').value='';show('Senha atualizada com sucesso.');}};
 $('reloadBtn').onclick=loadProducts;
