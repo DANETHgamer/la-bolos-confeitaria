@@ -156,6 +156,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
         <button class="cake-filter" type="button" data-filter="cobertura" aria-pressed="false">Com cobertura</button>
         <button class="cake-filter" type="button" data-filter="vulcao" aria-pressed="false">Vulcão</button>
         <button class="cake-filter" type="button" data-filter="paes" aria-pressed="false">Pães</button>
+        <button class="cake-filter" type="button" data-filter="biscoitos" aria-pressed="false">Biscoitos</button>
       </div>
       <div class="grid">
         <article class="card"><img src="WhatsApp%20Image%202026-11-27%20at%2023.31.34.jpeg" alt="Foto de Guirlanda da LA Bolos Confeitaria" loading="lazy"><div class="body"><h3>Guirlanda</h3></div></article>
@@ -332,7 +333,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://hkxpansukqmjnovhiuyn.supabase.co','sb_publishable_gPqLUwRANRl-z4RI8t-EzQ_nU827h2L');
 const grid=document.querySelector('#bolos .grid');
-const categoryMap={'Bolos simples':'simples','Com cobertura':'cobertura','Vulcão':'vulcao','Pães':'paes'};
+const categoryMap={'Bolos simples':'simples','Com cobertura':'cobertura','Vulcão':'vulcao','Pães':'paes','Biscoitos':'biscoitos'};
 function makeCard(p){
  const card=document.createElement('article');card.className='card';card.dataset.category=categoryMap[p.categoria]||'cobertura';
  const img=document.createElement('img');img.src=p.imagem_url||'';img.alt='Foto de '+p.nome+' da LA Bolos Confeitaria';img.loading='lazy';
