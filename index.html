@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
       </div>
       <div class="cake-filters" role="group" aria-label="Filtrar bolos">
         <button class="cake-filter active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-        <button class="cake-filter" type="button" data-filter="simples" aria-pressed="false">Bolos simples</button>
+        <button class="cake-filter" type="button" data-filter="simples" aria-pressed="false">Bolos tradicionais</button>
         <button class="cake-filter" type="button" data-filter="cobertura" aria-pressed="false">Com cobertura</button>
         <button class="cake-filter" type="button" data-filter="vulcao" aria-pressed="false">Vulcão</button>
         <button class="cake-filter" type="button" data-filter="paes" aria-pressed="false">Pães</button>
@@ -339,7 +339,7 @@ footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://hkxpansukqmjnovhiuyn.supabase.co','sb_publishable_gPqLUwRANRl-z4RI8t-EzQ_nU827h2L');
 const grid=document.querySelector('#bolos .grid');
-const categoryMap={'Bolos simples':'simples','Com cobertura':'cobertura','Vulcão':'vulcao','Pães':'paes','Biscoitos':'biscoitos','Sobremesa':'sobremesa','Sobremesa Natalina':'sobremesa-natalina','Bolos Junino':'bolos-junino','Bebidas':'bebidas','Lanches':'lanches','Bolo para Aniversário':'aniversario'};
+const categoryMap={'Bolos tradicionais':'simples','Com cobertura':'cobertura','Vulcão':'vulcao','Pães':'paes','Biscoitos':'biscoitos','Sobremesa':'sobremesa','Sobremesa Natalina':'sobremesa-natalina','Bolos Junino':'bolos-junino','Bebidas':'bebidas','Lanches':'lanches','Bolo para Aniversário':'aniversario'};
 function makeCard(p){
  const card=document.createElement('article');card.className='card';card.dataset.category=categoryMap[p.categoria]||'cobertura';
  const img=document.createElement('img');img.src=p.imagem_url||'';img.alt='Foto de '+p.nome+' da LA Bolos Confeitaria';img.loading='lazy';
